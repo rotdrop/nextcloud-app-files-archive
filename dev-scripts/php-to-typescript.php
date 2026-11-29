@@ -28,8 +28,11 @@ ini_set('display_errors', 'stderr');
 $appDir = realpath(__DIR__) . '/..';
 
 try {
-  // TS_TYPES_AUTOLOAD is exported by the shared build-system Makefile
-  $autoloader = require_once(getenv('TS_TYPES_AUTOLOAD') ?: $appDir . '/vendor-bin/php-to-typescript/vendor/autoload.php');
+  $autoloadFile = getenv('TS_TYPES_AUTOLOAD');
+  if ($autoloadFile === false || $autoloadFile === '') {
+    throw new \RuntimeException('TS_TYPES_AUTOLOAD is not set');
+  }
+  $autoloader = require_once($autoloadFile);
   require_once($appDir . '/vendor/autoload.php');
   require_once($appDir . '/vendor-scoped/autoload.php');
 } catch (\Throwable $t) {
@@ -43,10 +46,6 @@ $autoloader->addPsr4(
   __DIR__ . '/../lib',
   true,
 );
-use OCA\RotDrop\DevScripts\PhpToTypeScript;
-use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DTOCollector;
-use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DefaultCollector;
-use Spatie\TypeScriptTransformer\Collectors\EnumCollector;
 
 $excludes = [
   'lib/Migration',
@@ -62,6 +61,11 @@ $scopedNamespaces = [
   // \Carbon::class,
   // \Ramsey\Uuid::class,
 ];
+
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
+use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DTOCollector;
+use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DefaultCollector;
+use Spatie\TypeScriptTransformer\Collectors\EnumCollector;
 
 $collectors = [
   DTOCollector::class,
