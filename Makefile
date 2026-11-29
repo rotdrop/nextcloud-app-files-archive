@@ -8,7 +8,14 @@ SRCDIR = .
 ABSSRCDIR = $(CURDIR)
 DEV_LIB_DIR = $(ABSSRCDIR)/dev-scripts/lib
 
+SHARED_VENDOR_BIN = 1
+# PHPUnit stays app-local: the unit tests run on PHP < 8.4.1, too.
+PHPUNIT = $(ABSSRCDIR)/vendor-bin/phpunit/vendor/bin/phpunit
 APP_NOTIFICATION_API = 1
 APPSTORE_FILES_EXTRA = config
 
 include $(DEV_LIB_DIR)/makefile/app.mk
+
+$(PHPUNIT): vendor-bin/phpunit/composer.json
+	$(COMPOSER) -d vendor-bin/phpunit update --no-interaction --no-progress --prefer-dist
+	touch "$@"

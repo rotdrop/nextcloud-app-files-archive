@@ -28,7 +28,11 @@ ini_set('display_errors', 'stderr');
 $appDir = realpath(__DIR__) . '/..';
 
 try {
-  $autoloader = require_once($appDir . '/vendor-bin/php-to-typescript/vendor/autoload.php');
+  $autoloadFile = getenv('TS_TYPES_AUTOLOAD');
+  if ($autoloadFile === false || $autoloadFile === '') {
+    throw new \RuntimeException('TS_TYPES_AUTOLOAD is not set');
+  }
+  $autoloader = require_once($autoloadFile);
   require_once($appDir . '/vendor/autoload.php');
   require_once($appDir . '/vendor-scoped/autoload.php');
 } catch (\Throwable $t) {
@@ -42,12 +46,9 @@ $autoloader->addPsr4(
   __DIR__ . '/../lib',
   true,
 );
-use OCA\RotDrop\DevScripts\PhpToTypeScript;
-use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DTOCollector;
-use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DefaultCollector;
-use Spatie\TypeScriptTransformer\Collectors\EnumCollector;
 
 $excludes = [
+  'lib/Migration',
   'lib/Mount', // there is nothing to convert, and code diversion between NC versions triggers errors.
   'lib/Storage',
   'vendor-scoped/rotdrop/nextcloud-app-toolkit/src/Common',
@@ -60,6 +61,11 @@ $scopedNamespaces = [
   // \Carbon::class,
   // \Ramsey\Uuid::class,
 ];
+
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
+use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DTOCollector;
+use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DefaultCollector;
+use Spatie\TypeScriptTransformer\Collectors\EnumCollector;
 
 $collectors = [
   DTOCollector::class,
