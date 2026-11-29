@@ -49,6 +49,7 @@ use OCA\RotDrop\DevScripts\PhpToTypeScript\Collectors\DefaultCollector;
 use Spatie\TypeScriptTransformer\Collectors\EnumCollector;
 
 $excludes = [
+  'lib/Migration',
   'lib/Mount', // there is nothing to convert, and code diversion between NC versions triggers errors.
   'lib/Storage',
   'vendor-scoped/rotdrop/nextcloud-app-toolkit/src/Common',
