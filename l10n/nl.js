@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Please install the \"%s\" program on the server." : "Gelieve het programma \"%s\" op de server te installeren.",
     "bytes" : "bytes",
+    "Choose a folder" : "Een map kiezen",
     "Choose {file}" : "Kies {file}",
     "Choose" : "Kies",
     "File or folder could not be found." : "Bestand of map kon niet worden gevonden",
@@ -27,6 +28,7 @@ OC.L10N.register(
     "Password" : "Wachtwoord",
     "%1$s (renamed)" : "%1$s (hernoemd)",
     "renamed file" : "bestand hernoemd",
-    "submit" : "versturen"
+    "submit" : "versturen",
+    "Clear Selection" : "Selectie wissen"
 },
 "nplurals=2; plural=(n != 1);");
