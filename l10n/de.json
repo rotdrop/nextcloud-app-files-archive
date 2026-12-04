@@ -72,7 +72,7 @@
     "Internal error, unsupported notification subject: \"%1s\"." : "Interner Fehler, nicht unterstützter Benachrichtigung Betreff: \"%1s\".",
     "Archive Explorer" : "Archiv-Betrachter",
     "On-the-fly archive inspector for Nextcloud" : "Virtueller Archiv-Betrachter für Nextcloud",
-    "Inspect, mount and extract archive files (zip, tar, etc.)" : "Archivdateien (zip, tar …) als virtuelle Speicher einhängen und optional entpacken.",
+    "Inspect, mount and extract archive files (zip, tar, etc.)" : "Archivdateien (zip, tar …) als virtuelle Speicher einhängen und optional entpacken.",
     "Unable to query the archive-format support matrix." : "Die Archivformat -Unterstützungsmatrix kann nicht abgefragt werden.",
     "Unable to query the information about the available archive backend drivers." : "Die Informationen zu den verfügbaren Archiv-Backend-Treibern können nicht abgefragt werden.",
     "Archive Manager, Admin Settings" : "Archiv-Betrachter, Verwaltungseinstellungen",
