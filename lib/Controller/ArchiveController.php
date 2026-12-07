@@ -84,6 +84,9 @@ class ArchiveController extends Controller
   /** @var bool */
   private bool $autoRenameExtractTarget = false;
 
+  /** @var string One of SettingsController::EXTRACT_TARGET_ON_CONFLICT_* */
+  private string $extractTargetOnConflict = SettingsController::EXTRACT_TARGET_ON_CONFLICT_FAIL;
+
   /** @var null|int */
   private ?int $archiveSizeLimit = null;
 
@@ -121,6 +124,20 @@ class ArchiveController extends Controller
 
     $this->autoRenameExtractTarget = (bool)$cloudConfig->getUserValue(
       $this->userId, $this->appName, SettingsController::EXTRACT_TARGET_AUTO_RENAME, false);
+
+    // Fall back to the legacy boolean setting when the conflict policy has
+    // never been set explicitly, so that existing installations keep their
+    // current behaviour.
+    $this->extractTargetOnConflict = (string)$cloudConfig->getUserValue(
+      $this->userId,
+      $this->appName,
+      SettingsController::EXTRACT_TARGET_ON_CONFLICT,
+      $this->autoRenameExtractTarget
+        ? SettingsController::EXTRACT_TARGET_ON_CONFLICT_RENAME
+        : SettingsController::EXTRACT_TARGET_ON_CONFLICT_FAIL);
+    if (!in_array($this->extractTargetOnConflict, SettingsController::EXTRACT_TARGET_ON_CONFLICT_VALUES, true)) {
+      $this->extractTargetOnConflict = SettingsController::EXTRACT_TARGET_ON_CONFLICT_FAIL;
+    }
 
     $stripCommonPathPrefixDefault = (bool)$cloudConfig->getAppValue(
       $this->appName,
@@ -277,13 +294,22 @@ class ArchiveController extends Controller
       throw new EnduserNotificationException($this->l->t('Unable to open the target parent folder "%s".', $targetDirName));
     }
 
+    $mergeIntoExistingTarget = false;
     $nonExistingTarget = $targetParent->getNonExistingName($targetBaseName);
     if ($nonExistingTarget != $targetBaseName) {
-      if (!$this->autoRenameExtractTarget) {
-        throw new EnduserNotificationException($this->l->t('The target folder "%s" already exists and auto-rename is not enabled.', $targetPath));
+      switch ($this->extractTargetOnConflict) {
+        case SettingsController::EXTRACT_TARGET_ON_CONFLICT_MERGE:
+          // Extract into the existing folder, keeping everything which is not
+          // part of the archive and overwriting same-named archive members.
+          $mergeIntoExistingTarget = true;
+          break;
+        case SettingsController::EXTRACT_TARGET_ON_CONFLICT_RENAME:
+          $targetPath = $targetDirName . Constants::PATH_SEPARATOR . $nonExistingTarget;
+          $targetBaseName = $nonExistingTarget;
+          break;
+        default:
+          throw new EnduserNotificationException($this->l->t('The target folder "%s" already exists and the "on conflict" policy is to fail.', $targetPath));
       }
-      $targetPath = $targetDirName . Constants::PATH_SEPARATOR . $nonExistingTarget;
-      $targetBaseName = $nonExistingTarget;
     }
 
     $targetInternalPath = $targetParent->getInternalPath() . Constants::PATH_SEPARATOR . $targetBaseName;
@@ -296,8 +322,10 @@ class ArchiveController extends Controller
     try {
       $targetStorage->acquireLock($targetInternalPath, ILockingProvider::LOCK_EXCLUSIVE, $lockingProvider);
       $locked = true;
-      if (!$this->copyArchiveToStorage($archiveStorage, $targetStorage, Constants::PATH_SEPARATOR, $targetInternalPath)) {
-        throw new Exceptions\Exception($this->l->t('not all archive members could be written'));
+      if (!$this->copyArchiveToStorage($archiveStorage, $targetStorage, Constants::PATH_SEPARATOR, $targetInternalPath, $mergeIntoExistingTarget)) {
+        throw new Exceptions\Exception($mergeIntoExistingTarget
+          ? $this->l->t('not all archive members could be written; the existing folder has been partially updated')
+          : $this->l->t('not all archive members could be written'));
       }
       $targetStorage->releaseLock($targetInternalPath, ILockingProvider::LOCK_EXCLUSIVE, $lockingProvider);
       $locked = false;
@@ -312,10 +340,15 @@ class ArchiveController extends Controller
         }
       }
       try {
-        // try to cleanup if possible
+        // try to cleanup if possible: the target folder was created by this
+        // run, so the partial result can be removed. When merging into a
+        // pre-existing folder this must not happen - it would destroy the
+        // files which were already there.
         $targetStorage->getScanner()->scan($targetInternalPath);
-        $targetFolder = $userFolder->get($targetPath);
-        $targetFolder->delete();
+        if (!$mergeIntoExistingTarget) {
+          $targetFolder = $userFolder->get($targetPath);
+          $targetFolder->delete();
+        }
       } catch (FileNotFoundException $e) {
         // really ignore this one: nothing to be cleaned up
       } catch (Throwable $tt) {
@@ -382,10 +415,17 @@ class ArchiveController extends Controller
    * backend which silently drops an upload is reported rather than being
    * mistaken for success.
    *
+   * When merging into a pre-existing folder ($merge), existing directories
+   * are reused and same-named files are overwritten. A file which occupies
+   * the name of an archive directory is replaced by that directory; an
+   * existing directory is never replaced by an archive file, that member is
+   * reported as failed instead so that no folder tree is destroyed silently.
+   *
    * @param IStorage $sourceStorage Virtual storage of the archive.
    * @param IStorage $targetStorage Storage the archive is extracted to.
    * @param string $sourcePath Path inside $sourceStorage.
    * @param string $targetPath Path inside $targetStorage.
+   * @param bool $merge Reuse and update an existing target tree.
    *
    * @return bool Whether everything has been copied.
    */
@@ -394,9 +434,22 @@ class ArchiveController extends Controller
     IStorage $targetStorage,
     string $sourcePath,
     string $targetPath,
+    bool $merge = false,
   ):bool {
     if ($sourceStorage->is_dir($sourcePath)) {
-      if (!$targetStorage->file_exists($targetPath) && !$targetStorage->mkdir($targetPath)) {
+      $targetExists = false;
+      if ($merge) {
+        $targetExists = $targetStorage->file_exists($targetPath);
+        if ($targetExists && !$targetStorage->is_dir($targetPath)) {
+          // A file occupies the name of this directory: the archive wins.
+          if (!$targetStorage->unlink($targetPath)) {
+            $this->logError('Unable to replace the file ' . $targetPath . ' by the directory of the same name');
+            return false;
+          }
+          $targetExists = false;
+        }
+      }
+      if (!$targetExists && !$targetStorage->mkdir($targetPath)) {
         $this->logError('Unable to create extraction target directory ' . $targetPath);
         return false;
       }
@@ -415,6 +468,7 @@ class ArchiveController extends Controller
           $targetStorage,
           rtrim($sourcePath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR . $name,
           rtrim($targetPath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR . $name,
+          $merge,
         );
       }
       closedir($directoryHandle);
@@ -423,6 +477,12 @@ class ArchiveController extends Controller
 
     if (!$sourceStorage->is_file($sourcePath)) {
       $this->logError('Archive member is neither a file nor a directory: ' . $sourcePath);
+      return false;
+    }
+
+    if ($merge && $targetStorage->file_exists($targetPath) && $targetStorage->is_dir($targetPath)) {
+      // Do not destroy an existing directory tree in order to write a file.
+      $this->logError('Cannot extract the file ' . $sourcePath . ': "' . $targetPath . '" is an existing directory');
       return false;
     }
 
