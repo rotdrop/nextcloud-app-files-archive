@@ -50,7 +50,7 @@ OC.L10N.register(
     "Archive \"%1$s\" has been unmounted from \"%2$s\"." : "Das Archiv \"%1$s\" wurden von Einhängepunkt \"%2$s\" abgetrennt.",
     "Unable to access the archive mount point at \"%1$s\"." : "Es kann nicht auf den Archiv-Einhängepunkt unter \"%1$s\" zugegriffen werden.",
     "Only the passphrase may be changed for an existing mount." : "Ausschließlich das Verschlüsselungspasswort kann für einen aktiven Einhängepunkt geändert werden.",
-    "Unknown admin setting: \"%1$s\"" : "Unbekannte Verwaltungseinstellungen: \"%1$s\"",
+    "Unknown admin setting: \"%1$s\"" : "Unbekannte Verwaltungseinstellung: \"%1$s\"",
     "The admin setting \"%1$s\" is read-only" : "Die Verwaltungseinstellung \"%1$s\" kann nur gelesen werden.",
     "Value \"%1$s\" for setting \"%2$s\" is not convertible to boolean." : "Der Wert \"%1$s\" für die Einstellung \"%2$s\" kann nicht in einen Wahrheitswert konvertiert werden.",
     "Unknown personal setting: \"%1$s\"" : "Unbekannte persönliche Einstellung: \"%1$s\"",
