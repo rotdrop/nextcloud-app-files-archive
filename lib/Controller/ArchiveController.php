@@ -191,7 +191,7 @@ class ArchiveController extends Controller
     if (!empty($e)) {
       $exceptionMessage = $e->getMessage();
       if (empty($exceptionMessage)) {
-        $messages[] = $this->l->t('Unable to open the archive file "%s": %s.', [
+        $messages[] = $this->l->t('Unable to open the archive file "%1$s": %2$s.', [
           $archivePath, get_class($e)
         ]);
       } else {
