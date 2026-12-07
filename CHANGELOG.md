@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- configurable "on conflict" policy for the extraction target folder:
+  `fail` (default), `rename`, or `merge` into the existing folder - merging
+  keeps the files which are not part of the archive and overwrites same-named
+  members, like Nextcloud does when a folder is uploaded over an existing one
+
 ### Fixed
 
 - extraction to object-store targets (e.g. S3-compatible external storage):
