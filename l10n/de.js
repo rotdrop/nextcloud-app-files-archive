@@ -27,7 +27,6 @@ OC.L10N.register(
     "File or folder could not be found." : "Datei oder Ordner konnte nicht gefunden werden.",
     "The user folder for user \"%s\" could not be opened." : "Der Benutzer Ordner für \"%s\" konnte nicht geöffnet werden.",
     "The archive file \"%s\" could not be found on the server." : "Die Archivdatei \"%s\" konnte auf dem Server nicht gefunden werden.",
-    "Unable to open the archive file \"%s\": %s." : "Kann die Archivdatei \"%s\" nicht öffnen: %s.",
     "Error: %s" : "Fehler: %s",
     "Unable to open the archive file \"%s\"." : "Kann die Archivdatei \"%s\" nicht öffnen.",
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "Die Archivdatei \"%1$s\" scheint eine ZIP-Bombe zu sein: dekomprimierte Größe %2$s > maximale Dateigröße %3$s.",
@@ -120,7 +119,7 @@ OC.L10N.register(
     "uncompressed size" : "Größe dekomprimiert",
     "compressed size" : "Größe komprimiert",
     "archive file size" : "Archivdateigröße",
-    "# archive members" : "Anzahl Archivdateien",
+    "# archive members" : "# Anzahl Archivdateien",
     "common prefix" : "Gemeinsamer Präfix",
     "creator's comment" : "Erzeuger*in-Kommentar",
     "Passphrase" : "Passwort",
@@ -176,6 +175,7 @@ OC.L10N.register(
     "Successfully set value for \"{settingsKey}\" to \"{displayValue}\"" : "Der Wert für die Einstellung \"{settingsKey}\" wurde auf \"{displayValue}\" gesetzt",
     "Setting \"{setting}\" has been unset successfully." : "Die Einstellung \"{setting}\" wurde gelöscht.",
     "Could not set value for \"{settingsKey}\" to \"{value}\": {message}" : "Wert für die Einstellung \"{settingsKey}\" konnte nicht auf den Wert \"{value}\" gesetzt werden: {message}",
+    "Unable to open the archive file \"%s\": %s." : "Kann die Archivdatei \"%s\" nicht öffnen: %s.",
     "Unable to determine the identifier values for an instance of \"%s\"." : "Die Bezeichnerwerte für eine Instanz von \"%s\" konnten nicht ermittelt werden.",
     "Collection \"%1$s\" in entity of type \"%2$s\" is null." : "Sammlung \"%1$s\" in der Entität vom Typ \"%2$s\" ist null.",
     "Unable to compute a serialization for an instance of \"%s\"." : "Eine Serialisierung für eine Instanz von \"%s\" kann nicht berechnet werden.",
@@ -216,6 +216,6 @@ OC.L10N.register(
     "Click to submit your changes." : "Klicken, um deine Änderungen zu übermitteln",
     "Reset Changes" : "Änderungen zurücksetzen",
     "Clear Selection" : "Auswahl leeren",
-    "Mount Points" : "Einhänge-Punkt"
+    "Mount Points" : "Einhänge-Punkte"
 },
 "nplurals=2; plural=(n != 1);");
