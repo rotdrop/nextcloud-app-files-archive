@@ -27,6 +27,7 @@ OC.L10N.register(
     "File or folder could not be found." : "Fichier ou dossier introuvable.",
     "The user folder for user \"%s\" could not be opened." : "Le dossier de l'utilisateur pour \"%s\" n'a pas pu être ouvert.",
     "The archive file \"%s\" could not be found on the server." : "Le fichier d'archive \"%s\" n'a pas pu être trouvé sur le serveur.",
+    "Unable to open the archive file \"%1$s\": %2$s." : "Impossible d'ouvrir le fichier d'archive « %1$s » : %2$s.",
     "Error: %s" : "Erreur : %s",
     "Unable to open the archive file \"%s\"." : "Impossible d'ouvrir le fichier d'archive \"%s\".",
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "Le fichier d'archive \"%1$s\" semble être un zip-bomb : taille décompressée %2$s > limite système %3$s.",
