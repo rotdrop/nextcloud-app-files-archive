@@ -37,6 +37,7 @@ use OCP\Files\File;
 use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
 use OCP\Files\NotFoundException as FileNotFoundException;
+use OCP\Files\Storage\IStorage;
 use OCP\IConfig;
 use OCP\IL10N;
 use OCP\IPreview;
@@ -47,6 +48,7 @@ use Psr\Log\LoggerInterface;
 
 use OCA\FilesArchive\Constants;
 use OCA\FilesArchive\Controller\DTO;
+use OCA\FilesArchive\Exceptions;
 use OCA\FilesArchive\Service\ArchiveServiceFactory;
 use OCA\FilesArchive\Storage\ArchiveStorage;
 use OCA\FilesArchive\Scoped\OCA\RotDrop\Toolkit\Exceptions as ToolkitExceptions;
@@ -294,8 +296,11 @@ class ArchiveController extends Controller
     try {
       $targetStorage->acquireLock($targetInternalPath, ILockingProvider::LOCK_EXCLUSIVE, $lockingProvider);
       $locked = true;
-      $targetStorage->copyFromStorage($archiveStorage, '/', $targetInternalPath);
+      if (!$this->copyArchiveToStorage($archiveStorage, $targetStorage, Constants::PATH_SEPARATOR, $targetInternalPath)) {
+        throw new Exceptions\Exception($this->l->t('not all archive members could be written'));
+      }
       $targetStorage->releaseLock($targetInternalPath, ILockingProvider::LOCK_EXCLUSIVE, $lockingProvider);
+      $locked = false;
       $targetStorage->getScanner()->scan($targetInternalPath);
     } catch (Throwable $t) {
       $this->logException($t);
@@ -358,5 +363,102 @@ class ArchiveController extends Controller
       targetFolder: $this->formatNode($targetFolder),
       messages: $messages,
     ))->response();
+  }
+
+  /**
+   * Recursively copy the virtual archive storage to a real storage.
+   *
+   * This deliberately does not use IStorage::copyFromStorage(): its stream
+   * based fallback hands every archive member to IStorage::writeStream() as an
+   * unknown-size, non-seekable stream. Object store backends cannot upload
+   * such a stream in a single PUT once it grows beyond their single-part limit
+   * (100 MiB by default for the S3 backends): they buffer the first 100 MiB,
+   * then try to rewind the original stream and fail with "Unable to seek to
+   * stream position 0". The abort silently truncated the extraction - and the
+   * partial result was still reported as a success.
+   *
+   * Copying through IStorage::fopen() lets every backend use its own buffered
+   * upload path instead. The copied size is checked afterwards so that a
+   * backend which silently drops an upload is reported rather than being
+   * mistaken for success.
+   *
+   * @param IStorage $sourceStorage Virtual storage of the archive.
+   * @param IStorage $targetStorage Storage the archive is extracted to.
+   * @param string $sourcePath Path inside $sourceStorage.
+   * @param string $targetPath Path inside $targetStorage.
+   *
+   * @return bool Whether everything has been copied.
+   */
+  private function copyArchiveToStorage(
+    IStorage $sourceStorage,
+    IStorage $targetStorage,
+    string $sourcePath,
+    string $targetPath,
+  ):bool {
+    if ($sourceStorage->is_dir($sourcePath)) {
+      if (!$targetStorage->file_exists($targetPath) && !$targetStorage->mkdir($targetPath)) {
+        $this->logError('Unable to create extraction target directory ' . $targetPath);
+        return false;
+      }
+      $directoryHandle = $sourceStorage->opendir($sourcePath);
+      if (!is_resource($directoryHandle)) {
+        $this->logError('Unable to read archive directory ' . $sourcePath);
+        return false;
+      }
+      $result = true;
+      while ($result && ($name = readdir($directoryHandle)) !== false) {
+        if ($name === '.' || $name === '..') {
+          continue;
+        }
+        $result = $this->copyArchiveToStorage(
+          $sourceStorage,
+          $targetStorage,
+          rtrim($sourcePath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR . $name,
+          rtrim($targetPath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR . $name,
+        );
+      }
+      closedir($directoryHandle);
+      return $result;
+    }
+
+    if (!$sourceStorage->is_file($sourcePath)) {
+      $this->logError('Archive member is neither a file nor a directory: ' . $sourcePath);
+      return false;
+    }
+
+    $sourceHandle = $sourceStorage->fopen($sourcePath, 'r');
+    if ($sourceHandle === false) {
+      $this->logError('Unable to open archive member ' . $sourcePath);
+      return false;
+    }
+    $targetHandle = $targetStorage->fopen($targetPath, 'w');
+    if ($targetHandle === false) {
+      fclose($sourceHandle);
+      $this->logError('Unable to open extraction target ' . $targetPath);
+      return false;
+    }
+
+    $writtenSize = stream_copy_to_stream($sourceHandle, $targetHandle);
+    fclose($sourceHandle);
+    $closed = fclose($targetHandle);
+    if ($writtenSize === false || !$closed) {
+      $this->logError('Unable to write archive member ' . $sourcePath . ' to ' . $targetPath);
+      return false;
+    }
+
+    $expectedSize = $sourceStorage->filesize($sourcePath);
+    if ($expectedSize !== false && (int)$expectedSize !== $writtenSize) {
+      $this->logError('Short write for ' . $sourcePath . ': expected ' . (int)$expectedSize . ' bytes, copied ' . $writtenSize);
+      return false;
+    }
+    if ($expectedSize !== false) {
+      $actualSize = $targetStorage->filesize($targetPath);
+      if ($actualSize === false || (int)$actualSize !== (int)$expectedSize) {
+        $this->logError('Size mismatch for ' . $targetPath . ': expected ' . (int)$expectedSize . ' bytes, storage reports ' . var_export($actualSize, true));
+        return false;
+      }
+    }
+
+    return true;
   }
 }
