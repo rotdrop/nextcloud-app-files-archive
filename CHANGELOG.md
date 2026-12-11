@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- configurable "on conflict" policy for the extraction target folder:
+  `fail` (default), `rename`, or `merge` into the existing folder - merging
+  keeps the files which are not part of the archive and overwrites same-named
+  members, like Nextcloud does when a folder is uploaded over an existing one
+
+### Fixed
+
+- extraction to object-store targets (e.g. S3-compatible external storage):
+  copy archive members through `IStorage::fopen()` and verify the written size
+  instead of relying on `IStorage::copyFromStorage()`, whose stream fallback
+  aborted silently on members above the backend's single-part PUT limit
+  (100 MiB for the S3 backends) and still reported the extraction as a success
+
 ## [1.3.2] -- 2026-11-17
 
 ### Added

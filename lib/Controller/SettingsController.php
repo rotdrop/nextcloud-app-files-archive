@@ -83,7 +83,33 @@ class SettingsController extends Controller
 
   public const MOUNT_POINT_AUTO_RENAME = 'mountPointAutoRename';
 
+  /**
+   * Legacy boolean setting: automatically rename the target folder when it
+   * already exists. Superseded by EXTRACT_TARGET_ON_CONFLICT, but still read
+   * as the fallback for users which have it set.
+   */
   public const EXTRACT_TARGET_AUTO_RENAME = 'extractTargetAutoRename';
+
+  /**
+   * What to do when the extraction target folder already exists.
+   */
+  public const EXTRACT_TARGET_ON_CONFLICT = 'extractTargetOnConflict';
+
+  /** Fail the extraction when the target folder already exists. */
+  public const EXTRACT_TARGET_ON_CONFLICT_FAIL = 'fail';
+
+  /** Extract into a new folder with a non-clashing name. */
+  public const EXTRACT_TARGET_ON_CONFLICT_RENAME = 'rename';
+
+  /** Merge into the existing folder, overwriting same-named archive members. */
+  public const EXTRACT_TARGET_ON_CONFLICT_MERGE = 'merge';
+
+  /** @var array<string> Accepted values of EXTRACT_TARGET_ON_CONFLICT. */
+  public const EXTRACT_TARGET_ON_CONFLICT_VALUES = [
+    self::EXTRACT_TARGET_ON_CONFLICT_FAIL,
+    self::EXTRACT_TARGET_ON_CONFLICT_RENAME,
+    self::EXTRACT_TARGET_ON_CONFLICT_MERGE,
+  ];
 
   public const ARCHIVE_FILE_NAME_PLACEHOLDER = '{archiveFileName}';
 
@@ -128,6 +154,9 @@ class SettingsController extends Controller
     ],
     self::MOUNT_POINT_AUTO_RENAME => [ 'rw' => true, 'default' => false, ],
     self::EXTRACT_TARGET_AUTO_RENAME => [ 'rw' => true, 'default' => false, ],
+    self::EXTRACT_TARGET_ON_CONFLICT => [
+      'rw' => true, 'default' => self::EXTRACT_TARGET_ON_CONFLICT_FAIL,
+    ],
     self::MOUNT_POINT_TEMPLATE => [ 'rw' => true, 'default' => self::FOLDER_TEMPLATE_DEFAULT ],
     self::EXTRACT_TARGET_TEMPLATE => [ 'rw' => true, 'default' => self::FOLDER_TEMPLATE_DEFAULT ],
     self::MOUNT_BACKGROUND_JOB => [ 'rw' => true, 'default' => self::MOUNT_BACKGROUND_JOB_DEFAULT ],
@@ -329,6 +358,15 @@ class SettingsController extends Controller
           throw new EnduserNotificationException($t->getMessage());
         }
         break;
+      case self::EXTRACT_TARGET_ON_CONFLICT:
+        if (!in_array($value, self::EXTRACT_TARGET_ON_CONFLICT_VALUES, true)) {
+          throw new EnduserNotificationException($this->l->t(
+            'Value "%1$s" for setting "%2$s" is not one of "%3$s".', [
+              $value, $setting, implode('", "', self::EXTRACT_TARGET_ON_CONFLICT_VALUES),
+            ]));
+        }
+        $newValue = $value;
+        break;
       case self::EXTRACT_BACKGROUND_JOB:
       case self::EXTRACT_TARGET_AUTO_RENAME:
       case self::MOUNT_BACKGROUND_JOB:
@@ -481,6 +519,9 @@ class SettingsController extends Controller
           break;
         case self::EXTRACT_TARGET_TEMPLATE:
         case self::MOUNT_POINT_TEMPLATE:
+          $humanValue = $value;
+          break;
+        case self::EXTRACT_TARGET_ON_CONFLICT:
           $humanValue = $value;
           break;
         case self::EXTRACT_BACKGROUND_JOB:
