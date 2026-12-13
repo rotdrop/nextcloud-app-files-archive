@@ -30,6 +30,7 @@ OC.L10N.register(
     "Password" : "Wachtwoord",
     "%1$s (renamed)" : "%1$s (hernoemd)",
     "renamed file" : "bestand hernoemd",
+    "open" : "open",
     "submit" : "versturen",
     "Clear Selection" : "Selectie wissen"
 },

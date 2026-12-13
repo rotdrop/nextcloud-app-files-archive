@@ -25,6 +25,7 @@
     "File or folder could not be found." : "Filen eller mappen kunde inte hittas.",
     "The user folder for user \"%s\" could not be opened." : "Användarmappen för användaren ”%s” kunde inte öppnas.",
     "The archive file \"%s\" could not be found on the server." : "Arkivfilen ”%s” kunde inte hittas på servern.",
+    "Unable to open the archive file \"%1$s\": %2$s." : "Det gick inte att öppna arkivfilen ”%1$s”: %2$s.",
     "Error: %s" : "Fel: %s",
     "Unable to open the archive file \"%s\"." : "Det gick inte att öppna arkivfilen ”%s”.",
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "Arkivfilen ”%1$s” verkar vara en zip-bomb: okomprimerad storlek %2$s > administratörsgräns %3$s.",
