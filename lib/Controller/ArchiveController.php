@@ -295,12 +295,21 @@ class ArchiveController extends Controller
     }
 
     $mergeIntoExistingTarget = false;
+    $mergeTargetFolder = null;
     $nonExistingTarget = $targetParent->getNonExistingName($targetBaseName);
     if ($nonExistingTarget != $targetBaseName) {
       switch ($this->extractTargetOnConflict) {
         case SettingsController::EXTRACT_TARGET_ON_CONFLICT_MERGE:
           // Extract into the existing folder, keeping everything which is not
           // part of the archive and overwriting same-named archive members.
+          try {
+            $mergeTargetFolder = $userFolder->get($targetPath);
+          } catch (Throwable $t) {
+            throw new EnduserNotificationException($this->l->t('Unable to open the target folder "%s".', $targetPath));
+          }
+          if (!$mergeTargetFolder instanceof Folder) {
+            throw new EnduserNotificationException($this->l->t('The target path "%s" exists but is not a folder.', $targetPath));
+          }
           $mergeIntoExistingTarget = true;
           break;
         case SettingsController::EXTRACT_TARGET_ON_CONFLICT_RENAME:
@@ -312,8 +321,20 @@ class ArchiveController extends Controller
       }
     }
 
-    $targetInternalPath = $targetParent->getInternalPath() . Constants::PATH_SEPARATOR . $targetBaseName;
-    $targetStorage = $targetParent->getStorage();
+    if ($mergeIntoExistingTarget) {
+      // The target folder may be the root of a mount - a shared folder or an
+      // external storage. It has to be addressed through its own storage and
+      // internal path, not through the parent storage where the mount point
+      // shadows the path (writing there would land in the parent storage).
+      $targetStorage = $mergeTargetFolder->getStorage();
+      $targetInternalPath = $mergeTargetFolder->getInternalPath();
+    } else {
+      $targetStorage = $targetParent->getStorage();
+      $targetInternalPath = ltrim(
+        $targetParent->getInternalPath() . Constants::PATH_SEPARATOR . $targetBaseName,
+        Constants::PATH_SEPARATOR,
+      );
+    }
 
     /** @var ILockingProvider $lockingProvider */
     $lockingProvider = $this->appContainer->get(ILockingProvider::class);
@@ -469,7 +490,9 @@ class ArchiveController extends Controller
           $sourceStorage,
           $targetStorage,
           rtrim($sourcePath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR . $name,
-          rtrim($targetPath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR . $name,
+          ($targetPath === ''
+            ? ''
+            : rtrim($targetPath, Constants::PATH_SEPARATOR) . Constants::PATH_SEPARATOR) . $name,
           $merge,
         );
       }

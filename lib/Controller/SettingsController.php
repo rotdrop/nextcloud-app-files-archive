@@ -490,6 +490,21 @@ class SettingsController extends Controller
           $adminKey,
           self::ADMIN_SETTINGS[$adminKey]['default'] ?? null,
         );
+      } elseif ($oneSetting === self::EXTRACT_TARGET_ON_CONFLICT) {
+        // Mirror the fallback in ArchiveController: when the policy has never
+        // been stored, the legacy auto-rename flag decides what is used, and
+        // the API has to report the effective policy. An explicitly stored
+        // value (including "fail") stays authoritative.
+        $value = $this->config->getUserValue($this->userId, $this->appName, $oneSetting, null);
+        if ($value === null) {
+          $legacyAutoRename = (bool)$this->config->getUserValue(
+            $this->userId, $this->appName, self::EXTRACT_TARGET_AUTO_RENAME, false);
+          $value = $legacyAutoRename
+            ? self::EXTRACT_TARGET_ON_CONFLICT_RENAME
+            : self::EXTRACT_TARGET_ON_CONFLICT_FAIL;
+        } elseif (!in_array($value, self::EXTRACT_TARGET_ON_CONFLICT_VALUES, true)) {
+          $value = self::EXTRACT_TARGET_ON_CONFLICT_FAIL;
+        }
       } elseif ($oneSetting === self::MOUNT_DISABLED
                 || $oneSetting === self::MOUNT_STRIP_COMMON_PATH_PREFIX_DEFAULT
                 || $oneSetting === self::EXTRACT_STRIP_COMMON_PATH_PREFIX_DEFAULT) {
