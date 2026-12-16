@@ -47,6 +47,7 @@ use Psr\Log\LoggerInterface;
 
 use OCA\FilesArchive\Constants;
 use OCA\FilesArchive\Controller\DTO;
+use OCA\FilesArchive\Exceptions;
 use OCA\FilesArchive\Service\ArchiveServiceFactory;
 use OCA\FilesArchive\Storage\ArchiveStorage;
 use OCA\FilesArchive\Scoped\OCA\RotDrop\Toolkit\Exceptions as ToolkitExceptions;
@@ -294,7 +295,11 @@ class ArchiveController extends Controller
     try {
       $targetStorage->acquireLock($targetInternalPath, ILockingProvider::LOCK_EXCLUSIVE, $lockingProvider);
       $locked = true;
-      $targetStorage->copyFromStorage($archiveStorage, '/', $targetInternalPath);
+      if (!$targetStorage->copyFromStorage($archiveStorage, '/', $targetInternalPath)) {
+        throw new Exceptions\Exception($this->l->t(
+          'not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)'
+        ));
+      }
       $targetStorage->releaseLock($targetInternalPath, ILockingProvider::LOCK_EXCLUSIVE, $lockingProvider);
       $targetStorage->getScanner()->scan($targetInternalPath);
     } catch (Throwable $t) {
