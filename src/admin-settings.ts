@@ -23,5 +23,7 @@ import { createApp } from 'vue';
 import AdminSettings from './AdminSettings.vue';
 import { appName } from './config.ts';
 
+import '@nextcloud/dialogs/style.css';
+
 const app = createApp(AdminSettings);
 app.mount(`#${appName}-admin-settings`);

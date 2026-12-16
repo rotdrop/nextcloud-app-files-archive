@@ -23,5 +23,7 @@ import { createApp } from 'vue';
 import PersonalSettings from './PersonalSettings.vue';
 import { appName } from './config.ts';
 
+import '@nextcloud/dialogs/style.css';
+
 const app = createApp(PersonalSettings);
 app.mount(`#${appName}-personal-settings`);
