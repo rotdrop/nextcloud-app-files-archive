@@ -34,6 +34,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "Архив «%1$s» слишком большой: размер несжатых данных %2$s превышает предел для пользователей (%3$s).",
     "Unable to open the target parent folder \"%s\"." : "Не удалось открыть целевую родительскую папку «%s».",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "Целевая папка «%s» уже существует, а автоматическое переименование отключено.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "не удалось распаковать все элементы архива (не указан или неверен пароль, элемент не читается — например, символическая ссылка, — или хранилище назначения отклонило данные)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Невозможно распаковать «%1$s» в «%2$s»: «%3$s».",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "Распаковка «%1$s» в «%2$s» успешно завершена.",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Предупреждение: после нормализации Unicode элементы архива %1$s получают одинаковое имя; распакован будет только один из них.",
