@@ -123,15 +123,24 @@
         </label>
       </div>
       <div class="settings-option">
-        <input :id="id + '-extract-auto-rename'"
-               v-model="settings.extractTargetAutoRename"
-               type="checkbox"
-               class="checkbox"
-               @change="saveSetting('extractTargetAutoRename')"
-        >
-        <label :for="id + '-extract-auto-rename'">
-          {{ t(appName, 'automatically change the target folder name if the target folder already exists') }}
+        <label :for="id + '-extract-on-conflict'">
+          {{ t(appName, 'when the target folder already exists') }}
         </label>
+        <select :id="id + '-extract-on-conflict'"
+                v-model="settings.extractTargetOnConflict"
+                class="select"
+                @change="saveSetting('extractTargetOnConflict')"
+        >
+          <option value="fail">
+            {{ t(appName, 'fail the extraction') }}
+          </option>
+          <option value="rename">
+            {{ t(appName, 'extract into a new folder with a non-clashing name') }}
+          </option>
+          <option value="merge">
+            {{ t(appName, 'merge into the existing folder, overwriting same-named files') }}
+          </option>
+        </select>
       </div>
       <div class="settings-option">
         <input :id="id + '-extract-background-job'"
@@ -180,6 +189,7 @@ const settings = reactive({
   extractBackgroundJob: false,
   extractStripCommonPathPrefixDefault: false,
   extractTargetAutoRename: false,
+  extractTargetOnConflict: 'fail',
   extractTargetTemplate: '{archiveFileName}',
   humanArchiveSizeLimit: '',
   humanArchiveSizeLimitAdmin: '',
