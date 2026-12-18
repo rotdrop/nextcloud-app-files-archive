@@ -34,6 +34,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "„%1$s“ arhiivifail on liiga mahukas; selle lahtipakitud maht %2$s on suurem, kui peakasutaja määratud ülempiir %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Sihtkaustaks mõeldud „%s“ ülemkausta avamine ei õnnestu.",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "Sihtkaust „%s“ juba on olemas ja nime automaatne muutmine pole kasutusel.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "kogu arhiivi sisu lahtipakkimine ei õnnestunud (põhjuseks puuduolev või vale salasõna, sisalduv fail/kaust pole loetav, seda näiteks juhul kui tegemist on sümbollingiga või andmete lisamine sihtkausta polnud võimalik)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "„%1$s“ → „%2$s“ lahtipakkimine ei õnnestu: „%3$s“.",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "Lahtipakkimine õnnestus: „%1$s“ → „%2$s“",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Hoiatus: arhiivi sisufailid (%1$s) saavad peale Unicode'i normaliseerimist olema sama nimega ja seega vaid üks neist on pakitud lahti.",
