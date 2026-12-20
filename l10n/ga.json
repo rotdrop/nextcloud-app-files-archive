@@ -32,6 +32,7 @@
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "Tá an comhad cartlainne \"%1$s\" rómhór: méid neamh-chomhbhrúite %2$s > teorainn úsáideora %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Níorbh fhéidir an fillteán sprice \"%s\" a oscailt.",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "Tá an spriocfhillteán \"%s\" ann cheana agus níl uathathainmnigh cumasaithe.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "Níorbh fhéidir gach comhad san chartlann a bhaint amach (pasfhocal ar iarraidh nó mícheart; comhad nach féidir a léamh, amhail nasc siombalach; nó dhiúltaigh an stóras sprice glacadh leis na sonraí)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Ní féidir \"%1$s\" a bhaint go \"%2$s\": \"%3$s\".",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "D'éirigh le \"%1$s\" a bhaint go \"%2$s\".",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Rabhadh: tagraíonn baill an chartlainne %1$s don ainm céanna tar éis normalú Unicode; níorbh fhéidir ach ceann amháin acu a bhaint amach.",

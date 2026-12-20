@@ -32,6 +32,7 @@
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "封存檔案「%1$s」太大了：未壓縮大小 %2$s > 用戶上限 %3$s。",
     "Unable to open the target parent folder \"%s\"." : "無法打開目標父文件夾“%s”。",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "目標資料夾「%s」已存在且未啟用自動重新命名。",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "無法解壓縮所有封存檔內的項目（可能因為缺少密碼、密碼錯誤、項目無法讀取，例如符號連結，或目標儲存空間拒絕接收資料）",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "無法將“%1$s”提取到“%2$s”：“%3$s”。",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "解壓縮「%1$s」到「%2$s」成功。",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "警告：封存檔中的項目 %1$s 經 Unicode 正規化後名稱相同，因此只能解壓縮其中一個。",

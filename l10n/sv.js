@@ -34,6 +34,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "Arkivfilen ”%1$s” är för stor: okomprimerad storlek %2$s > användargräns %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Det gick inte att öppna målets överordnade mapp ”%s”.",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "Målmappen ”%s” finns redan och automatisk namnändring är inte aktiverad.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "Det gick inte att extrahera alla objekt i arkivet (lösenordet saknas eller är felaktigt, ett objekt kan inte läsas, till exempel en symbolisk länk, eller mållagringen avvisade data)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Det gick inte att packa upp ”%1$s” till ”%2$s”: ”%3$s”.",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "”%1$s” har packats upp till ”%2$s”.",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Varning: arkivposterna %1$s får samma namn efter Unicode-normalisering. Bara en av dem kunde packas upp.",
