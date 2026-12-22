@@ -34,6 +34,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "O arquivo \"%1$s\" é muito grande: tamanho descompactado %2$s > limite de usuário %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Não é possível abrir a pasta pai de destino \"%s\".",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "A pasta de destino\"%s\" já existe e a renomeação automática não está ativada.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "nem todos os membros do arquivo puderam ser extraídos (senha ausente ou incorreta, um membro que não pode ser lido, como um link simbólico, ou o armazenamento de destino recusou os dados)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Não é possível extrair \"%1$s\" para \"%2$s\": \"%3$s\".",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "Extração de \"%1$s\" para \"%2$s\" foi bem-sucedido.",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Aviso: os membros de arquivo %1$s têm o mesmo nome após a normalização usando Unicode; foi possível extrair somente um deles.",
