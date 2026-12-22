@@ -32,6 +32,7 @@
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "Le fichier d'archive \"%1$s\" est trop gros : taille décompressée %2$s > limite utilisateur %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Impossible d'ouvrir le dossier parent de la cible \"%s\".",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "Le dossier cible \"%s\" existe déjà et le renommage automatique n'est pas activé.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "tous les membres de l'archive n'ont pas pu être extraits (mot de passe manquant ou incorrect, un membre qui ne peut pas être lu tel qu'un lien symbolique, ou le stockage de destination a refusé les données)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Impossible d'extraire \"%1$s\" vers \"%2$s\" : \"%3$s\".",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "Extraction de \"%1$s\" vers \"%2$s\" réussie.",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Avertissement : les membres de l'archive %1$s correspondent au même nom après normalisation Unicode ; un seul d'entre eux peut être extrait.",
