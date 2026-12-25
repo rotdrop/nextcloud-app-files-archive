@@ -34,6 +34,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "\"%1$s\" artxibo-fitxategia handiegia da: konprimitu gabeko tamaina %2$s > erabiltzaile-muga %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Ezin da \"%s\" helburuko karpeta nagusia ireki.",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "\"%s\" helburu-karpeta dagoeneko existitzen da eta auto-berrizendatzea ez dago gaituta.",
+    "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "artxiboko elementu guztiak ezin izan dira erauzi (pasahitza falta da edo okerra da, ezin da elementuren bat irakurri, esteka sinboliko bat adibidez, edo helburuko biltegiratzeak datuak ukatu ditu)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Ezin da \"%1$s\"tik  \"%2$s\" atera: \"%3$s\".",
     "Extracting \"%1$s\" to \"%2$s\" succeeded." : "\"%1$s\"-tik \"%2$s\" ateratzea lortu da.",
     "Warning: the archive members %1$s map to the same name after Unicode normalization; only one of them could be extracted." : "Abisua: %1$s artxibo-kideek izen bera dute Unicode normalizazioaren ondoren; horietako bat bakarrik atera daiteke.",
