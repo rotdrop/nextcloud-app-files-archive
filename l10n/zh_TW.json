@@ -158,7 +158,7 @@
     "Unable to obtain mount status for archive file \"{archivePath}\"." : "無法擷取封存檔「{archivePath}」的掛載狀態。",
     "Unable to search for entities \"{entityName}\" with identifier \"{criteria}\"." : "無法使用識別字串「{criteria}」搜尋實體「{entityName}」。",
     "Unable to fetch entity \"{entityName}\" with identifier \"{identifier}\"." : "無法使用識別字串「{identifier}」擷取實體「{entityName}」。",
-    "close" : " 關閉",
+    "close" : "關閉",
     "No" : "否",
     "Yes" : "是",
     "The quick brown fox jumps over the lazy dog." : "The quick brown fox jumps over the lazy dog.",
