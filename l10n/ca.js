@@ -168,7 +168,7 @@ OC.L10N.register(
     "Unable to query the initial value of all settings: {message}" : "No es pot consultar el valor inicial de totes les opcions de configuració: {message}",
     "Unable to query the initial value of {settingsKey}: {message}" : "No es pot consultar el valor inicial de {settingsKey}: {message}",
     "true" : "cert",
-    "Successfully set \"{settingsKey}\" to {value}." : "Definiu correctament \"{settingsKey}\" a {value}.",
+    "Successfully set \"{settingsKey}\" to {value}." : "S'ha definit correctament \"{settingsKey}\" a {value}.",
     "Setting \"{settingsKey}\" has been unset successfully." : "El paràmetre \"{settingsKey}\" s'ha desactivat correctament.",
     "Unable to set \"{settingsKey}\" to {value}: {message}." : "No es pot establir \"{settingsKey}\" a {value}: {message}.",
     "Unable to unset \"{settingsKey}\": {message}" : "No es pot desactivar \"{settingsKey}\": {message}",
