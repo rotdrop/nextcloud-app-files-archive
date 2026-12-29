@@ -272,7 +272,7 @@ class ArchiveController extends Controller
       /** @var Folder $targetParent */
       $targetParent = $userFolder->get($targetDirName);
     } catch (Throwable $t) {
-      $this->logException($e);
+      $this->logException($t);
       throw new EnduserNotificationException($this->l->t('Unable to open the target parent folder "%s".', $targetDirName));
     }
 
