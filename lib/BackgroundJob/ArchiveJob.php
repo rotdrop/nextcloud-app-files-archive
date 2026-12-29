@@ -59,7 +59,7 @@ class ArchiveJob extends QueuedJob
   public const SOURCE_ID_KEY = 'sourceId';
   public const SOURCE_PATH_KEY = 'sourcePath';
   public const DESTINATION_PATH_KEY = 'destinationPath';
-  public const ARCHIVE_PASSPHRASE_KEY = 'archivePassphrase';
+  public const ARCHIVE_PASSPHRASE_KEY = 'archivePassPhrase';
   public const STRIP_COMMON_PATH_PREFIX_KEY = 'stripCommonPathPrefix';
   public const NEEDS_AUTHENTICATION_KEY = 'needsAuthentication';
   public const AUTH_TOKEN_KEY = 'authToken';
