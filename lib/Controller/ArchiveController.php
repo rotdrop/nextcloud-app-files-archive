@@ -272,8 +272,14 @@ class ArchiveController extends Controller
       /** @var Folder $targetParent */
       $targetParent = $userFolder->get($targetDirName);
     } catch (Throwable $t) {
-      $this->logException($e);
+      $this->logException($t);
       throw new EnduserNotificationException($this->l->t('Unable to open the target parent folder "%s".', $targetDirName));
+    }
+
+    // Up to and including Nextcloud 35 the permissions mask of read-only mounts
+    // and shares does not cover IStorage::copyFromStorage() used below.
+    if (!$targetParent->isCreatable()) {
+      throw new EnduserNotificationException($this->l->t('You do not have permission to create files in the target parent folder "%s".', $targetDirName));
     }
 
     $nonExistingTarget = $targetParent->getNonExistingName($targetBaseName);
