@@ -33,6 +33,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "Het archiefbestand \"%1$s\" lijkt een zipbom: uitgepakte grootte %2$s > beheerderslimiet %3$s.",
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "Het archiefbestand \"%1$s\" is te groot: uitgepakte grootte %2$s > gebruikerslimiet %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Kan de bovenliggende doelmap \"%s\" niet openen.",
+    "You do not have permission to create files in the target parent folder \"%s\"." : "Je hebt geen rechten om bestanden te maken in de bovenliggende doelmap \"%s\".",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "De doelmap \"%s\" bestaat al en automatisch hernoemen is niet ingeschakeld.",
     "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "niet alle onderdelen van het archief kunnen worden uitgepakt (ontbrekend of verkeerd wachtwoord, een onderdeel dat niet kan worden gelezen, zoals een symbolische koppeling, of de doelopslag heeft de gegevens geweigerd)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Kan \"%1$s\" niet uitpakken naar \"%2$s\": \"%3$s\".",

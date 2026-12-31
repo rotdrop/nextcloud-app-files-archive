@@ -33,6 +33,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "Sembla que el fitxer d'arxiu \"%1$s\" és una bomba zip: mida sense comprimir %2$s > límit de l'administrador %3$s.",
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "El fitxer d'arxiu \"%1$s\" és massa gran: mida sense comprimir %2$s > límit de l'usuari %3$s.",
     "Unable to open the target parent folder \"%s\"." : "No es pot obrir la carpeta pare de destinació \"%s\".",
+    "You do not have permission to create files in the target parent folder \"%s\"." : "No teniu permís per crear fitxers a la carpeta pare de destinació «%s».",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "La carpeta de destinació \"%s\" ja existeix i el canvi de nom automàtic no està activat.",
     "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "no s'han pogut extreure tots els membres de l'arxiu (falta la contrasenya o és incorrecta, hi ha un membre que no es pot llegir, com ara un enllaç simbòlic, o l'emmagatzematge de destinació ha rebutjat les dades)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "No es pot extreure \"%1$s\" a \"%2$s\": \"%3$s\".",
