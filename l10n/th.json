@@ -31,6 +31,7 @@
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "ไฟล์บีบอัด \"%1$s\" ดูเหมือนจะเป็น zip bomb: ขนาดเมื่อขยาย %2$s > ขีดจำกัดของผู้ดูแลระบบ %3$s",
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "ไฟล์บีบอัด \"%1$s\" ใหญ่เกินไป: ขนาดเมื่อขยาย %2$s > ขีดจำกัดของผู้ใช้ %3$s",
     "Unable to open the target parent folder \"%s\"." : "เปิดโฟลเดอร์แม่ปลายทาง \"%s\" ไม่ได้",
+    "You do not have permission to create files in the target parent folder \"%s\"." : "คุณไม่มีสิทธิ์สร้างไฟล์ในโฟลเดอร์หลักปลายทาง \"%s\"",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "โฟลเดอร์ปลายทาง \"%s\" มีอยู่แล้วและไม่ได้เปิดใช้การเปลี่ยนชื่ออัตโนมัติ",
     "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "แตกรายการในไฟล์บีบอัดได้ไม่ครบทั้งหมด (ไม่มีรหัสผ่านหรือรหัสผ่านผิด มีรายการที่อ่านไม่ได้ เช่น ลิงก์สัญลักษณ์ หรือที่เก็บปลายทางปฏิเสธข้อมูล)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "แตก \"%1$s\" ไปยัง \"%2$s\" ไม่ได้: \"%3$s\"",

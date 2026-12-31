@@ -33,6 +33,7 @@ OC.L10N.register(
     "The archive file \"%1$s\" appears to be a zip-bomb: uncompressed size %2$s > admin limit %3$s." : "Arkivfilen \"%1$s\" ser ud til at være en zip-bombe: ukomprimeret størrelse %2$s > administratorens grænse %3$s.",
     "The archive file \"%1$s\" is too large: uncompressed size %2$s > user limit %3$s." : "Arkivfilen \"%1$s\" er for stor: ukomprimeret størrelse %2$s > brugerens grænse %3$s.",
     "Unable to open the target parent folder \"%s\"." : "Kunne ikke åbne den overordnede målmappe \"%s\".",
+    "You do not have permission to create files in the target parent folder \"%s\"." : "Du har ikke tilladelse til at oprette filer i den overordnede målmappe \"%s\".",
     "The target folder \"%s\" already exists and auto-rename is not enabled." : "Målmappen \"%s\" findes allerede, og automatisk omdøbning er ikke slået til.",
     "not all archive members could be extracted (missing or wrong password, a member which cannot be read such as a symbolic link, or the target storage refused the data)" : "ikke alle filer i arkivet kunne udpakkes (manglende eller forkert adgangskode, et element, der ikke kan læses, f.eks. et symbolsk link, eller destinationslageret afviste dataene)",
     "Unable to extract \"%1$s\" to \"%2$s\": \"%3$s\"." : "Kunne ikke udpakke \"%1$s\" til \"%2$s\": \"%3$s\".",
